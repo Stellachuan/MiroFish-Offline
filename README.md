@@ -203,3 +203,26 @@ This is a modified fork of [MiroFish](https://github.com/666ghj/MiroFish) by [66
 - Entire frontend translated from Chinese to English (20 files, 1,000+ strings)
 - All Zep references replaced with Neo4j across the UI
 - Rebranded to MiroFish Offline
+
+
+## Architecture
+
+```
+MiroFish-Offline/
+├── src/main/java/com/example/MiroFish-Offline/
+│   ├── controller/     # REST endpoints
+│   ├── service/        # Business logic
+│   ├── repository/     # Data access (JPA)
+│   └── model/          # Domain entities
+├── src/test/           # Unit + integration tests
+└── docker/             # Dockerfiles & compose files
+```
+
+```mermaid
+graph LR
+  Client --> API[REST Controller]
+  API --> Service[Business Service]
+  Service --> Repo[Repository]
+  Repo --> DB[(Database)]
+  DB --> Cache[(Redis Cache)]
+```
