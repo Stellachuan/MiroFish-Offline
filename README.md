@@ -226,3 +226,23 @@ graph LR
   Repo --> DB[(Database)]
   DB --> Cache[(Redis Cache)]
 ```
+
+
+## Disaster Recovery
+
+### Backup Schedule
+| Type | Frequency | Retention | Storage |
+|------|-----------|-----------|----------|
+| DB snapshot | Daily | 30 days | S3 Standard |
+| DB snapshot | Weekly | 1 year | S3 Glacier |
+| Config files | On change | Forever | Git |
+
+### Recovery Playbook
+1. Launch fresh instances in target region
+2. Restore DB from last snapshot
+3. Replay WAL to zero data loss point
+4. Point DNS at new stack
+5. Verify read/write/metrics
+
+### Tested
+Last DR drill: 2026-01-10 — 4 min 22 sec to recover.
